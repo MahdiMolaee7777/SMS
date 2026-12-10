@@ -43,7 +43,6 @@
 
       <div id="primary-nav" class="nav-links" data-nav-links>
         <a href="{% url 'detector:home' %}" class="nav-link {% if nav_active == 'home' %}nav-link-active{% endif %}">Home</a>
-        <a href="{% url 'detector:detector' %}" class="nav-link {% if nav_active == 'detector' %}nav-link-active{% endif %}">SMS Detector</a>
         <a href="{% url 'detector:model_comparison' %}" class="nav-link {% if nav_active == 'comparison' %}nav-link-active{% endif %}">Model Comparison</a>
         <a href="{% url 'detector:about' %}" class="nav-link {% if nav_active == 'about' %}nav-link-active{% endif %}">About Project</a>
         <a href="{% url 'detector:detector' %}" class="btn-primary btn-sm nav-cta">

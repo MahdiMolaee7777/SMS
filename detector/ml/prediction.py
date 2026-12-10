@@ -1,28 +1,3 @@
-"""Model loading and prediction services.
-
-Two public objects are exposed:
-
-``ModelRegistry``
-    Loads the persisted scikit-learn pipelines lazily and caches them in memory.
-    The cache is keyed by model name and invalidated automatically when the
-    artefact file changes on disk (detected through ``(mtime, size)``), so
-    re-training while the server runs does not require a restart.
-
-``PredictionService``
-    Validates a raw message, applies the *persisted* pipeline (cleaning + TF-IDF +
-    classifier are one object, so inference cannot drift from training) and
-    returns a structured :class:`Prediction`.
-
-Caching strategy and its limits
--------------------------------
-Models are cached per process. With multiple worker processes (gunicorn, uwsgi)
-each worker keeps its own copy, so memory usage grows linearly with the worker
-count, and a freshly trained artefact is picked up by a worker the first time it
-serves a prediction after the file changed. For this project's small models
-(``< 1 MB``) both effects are negligible; a production deployment would use a
-shared cache or a model server instead.
-"""
-
 from __future__ import annotations
 
 import json

@@ -64,6 +64,7 @@ class HomeView(TemplateView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
+        context["nav_active"] = "home"
         results = load_evaluation_results()
         context.update(
             {
@@ -150,6 +151,7 @@ class DetectorView(TemplateView):
             "prediction": prediction,
             "error_message": error_message,
             "setup_required": setup_required,
+            
         }
         status = 200
         return render(request, self.template_name, context, status=status)
@@ -159,6 +161,7 @@ class DetectorView(TemplateView):
         available_keys = [status.key for status in statuses if status.available]
         return {
             "form": AnalyzeMessageForm(available_keys=available_keys),
+            "nav_active": "detector",
             "model_statuses": statuses,
             "available_keys": available_keys,
             "any_model_available": bool(available_keys),
@@ -240,6 +243,7 @@ class ModelComparisonView(TemplateView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
+        context["nav_active"] = "comparison"
         results = load_evaluation_results()
         context.update(
             {
@@ -285,6 +289,7 @@ class AboutView(TemplateView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
+        context["nav_active"] = "about"
         results = load_evaluation_results()
         context.update(
             {
