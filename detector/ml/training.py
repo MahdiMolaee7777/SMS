@@ -1,20 +1,4 @@
-"""Training orchestration (steps 3-6 of the specification).
 
-The module is framework-agnostic: it is called by the ``train_models`` Django
-management command, by the tests and from a plain Python shell.
-
-What it does
-------------
-1. Load and audit the dataset (:mod:`detector.ml.data`).
-2. Build a reproducible, stratified train/test split.
-3. Train three TF-IDF pipelines (Naive Bayes, Logistic Regression, Linear SVM).
-4. Evaluate them on the untouched test split and cross-validate on the training
-   split for a stability check.
-5. Persist every fitted pipeline, a metrics JSON file and a Markdown report.
-
-Artefacts are written into a temporary directory and moved into place at the end,
-so the web application never observes a half-written model file.
-"""
 
 from __future__ import annotations
 

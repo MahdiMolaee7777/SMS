@@ -1,9 +1,4 @@
-/* Model Comparison page: grouped bar chart of the evaluation metrics.
- *
- * The series are rendered server-side into a JSON <script> tag (Django's
- * json_script filter), so the page still shows the numbers in an HTML table when
- * Chart.js cannot be loaded.
- */
+
 (function () {
   'use strict';
 

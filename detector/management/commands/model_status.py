@@ -1,9 +1,4 @@
-"""``python manage.py model_status`` - health check for the ML artefacts.
 
-Prints what is available, whether the artefacts can be loaded and which
-evaluation results are on disk. Useful as a first diagnostic when the detector
-page shows a setup message.
-"""
 
 from __future__ import annotations
 

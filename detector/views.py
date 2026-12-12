@@ -1,17 +1,4 @@
-"""Views for the SMS Spam Detector.
-
-Pages (as required by the project specification):
-
-* ``/``                  - Home
-* ``/detector/``         - SMS Detector (form + result panel)
-* ``/detector/analyze/`` - the same analysis as a JSON endpoint (used for the
-  asynchronous UI; CSRF protected, POST only)
-* ``/model-comparison/`` - evaluation results of the three trained algorithms
-* ``/about/``            - About the project
-
-Predictions always come from the persisted scikit-learn pipelines through
-:mod:`detector.ml.prediction`. No keyword rules, no mocked results.
-"""
+"""Views for the SMS Spam Detector."""
 
 from __future__ import annotations
 

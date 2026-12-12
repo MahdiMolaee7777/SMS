@@ -1,14 +1,4 @@
-"""Step 6 of the specification: evaluation metrics and model introspection.
 
-All numbers produced here come from running the fitted pipelines on the held-out
-test split - nothing is estimated, copied from a paper or hardcoded.
-
-Positive class convention
--------------------------
-The specification asks for Precision / Recall / F1 with the **spam** class as the
-positive class.  Labels are encoded as ``ham = 0`` and ``spam = 1``
-(:data:`detector.ml.config.LABEL_TO_INT`), so ``pos_label=1`` everywhere.
-"""
 
 from __future__ import annotations
 

@@ -1,24 +1,3 @@
-"""Step 2 of the specification: clean the text and remove unnecessary noise.
-
-The cleaning logic is implemented as a scikit-learn transformer so that it is
-**part of the persisted pipeline**.  Training and inference therefore always
-apply byte-for-byte the same transformation - a common source of silent
-train/serve skew in student projects.
-
-Design decisions
-----------------
-* Noisy entities (URLs, e-mail addresses, phone numbers, money amounts, other
-  numbers) are replaced by *placeholder tokens* instead of being deleted.
-  "Click here http://x.y" must still look spammy after cleaning, so the fact
-  that a URL was present is preserved as the feature ``__url__``.
-* Placeholders use underscores because scikit-learn's default token pattern
-  ``(?u)\\b\\w\\w+\\b`` treats ``_`` as a word character, so ``__url__`` is kept
-  as a single token ("url" alone would be dropped by ``min_df`` semantics and
-  ``__`` boundaries keep it unique).
-* Unicode is normalised (NFKC) and remaining non-ASCII characters are removed.
-  The SMS Spam Collection contains a handful of mojibake characters
-  (e.g. ``£`` rendered as ``ú``) that otherwise create duplicate vocabulary.
-"""
 
 from __future__ import annotations
 

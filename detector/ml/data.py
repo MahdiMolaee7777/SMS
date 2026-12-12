@@ -1,14 +1,4 @@
-"""Step 1 & 4 of the specification: load the SMS corpus, inspect it and split it.
 
-Responsibilities
-----------------
-* Load the professor-provided ``SMSSpamCollection`` file **without changing its
-  content** (delimiter, header and encoding are detected, not assumed).
-* Normalise the label column into the two canonical classes ``ham`` / ``spam``.
-* Report missing values, duplicates and the class distribution.
-* Produce a reproducible, stratified train/test split that never leaks test
-  messages into the training data.
-"""
 
 from __future__ import annotations
 

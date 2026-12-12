@@ -1,11 +1,4 @@
-/* SMS Detector page: asynchronous form submission with a real loading state.
- *
- * Strategy: the form posts to the normal Django view with fetch(). The response
- * is the fully rendered page, and we swap the server-rendered result fragment
- * (#result-container) and the validation errors. That keeps a single source of
- * truth for markup and escaping - and if anything fails (offline, older browser,
- * JavaScript disabled) the form still submits normally.
- */
+
 (function () {
   'use strict';
 

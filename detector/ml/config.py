@@ -1,13 +1,4 @@
-"""Central configuration for the machine-learning layer.
 
-This module is intentionally **Django-independent**: the whole ``detector.ml``
-package can be imported and executed from a plain Python interpreter or a
-management command.  Django settings only *mirror* the values defined here
-(see ``config/settings.py``).
-
-Every path can be overridden with an environment variable so that the same code
-works on a developer laptop, inside Docker and in CI.
-"""
 
 from __future__ import annotations
 

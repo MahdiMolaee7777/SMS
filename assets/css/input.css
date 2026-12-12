@@ -1,8 +1,4 @@
-/* ---------------------------------------------------------------------------
-   Tailwind source for the SMS Spam Detector.
-   Compiled with the Tailwind CLI into assets/css/tailwind.css (committed, so the
-   project runs without a Node.js build step). See README "Styling".
-   --------------------------------------------------------------------------- */
+
 
 @tailwind base;
 @tailwind components;

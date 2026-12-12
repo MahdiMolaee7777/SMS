@@ -1,13 +1,4 @@
-# syntax=docker/dockerfile:1
 
-# ---------------------------------------------------------------------------
-# SMS Spam Detector - application image
-#
-# Multi-stage build:
-#   * `builder` installs the Python dependencies into a virtual environment.
-#   * the final stage copies only that environment plus the source code, keeps
-#     the image free of compilers and runs as an unprivileged user.
-# ---------------------------------------------------------------------------
 
 FROM python:3.12-slim AS builder
 

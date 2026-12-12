@@ -1,14 +1,3 @@
-# ---------------------------------------------------------------------------
-# SMS Spam Detector - development / demo environment
-#
-#   docker compose build                                   # build the image
-#   docker compose run --rm web python manage.py train_models   # train once
-#   docker compose up                                      # start the server
-#   -> http://localhost:8000
-#
-# The training command and the web server share the same `artifacts` volume, so
-# models trained in the one-off container are immediately visible to the server.
-# ---------------------------------------------------------------------------
 
 services:
   web:

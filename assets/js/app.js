@@ -1,5 +1,4 @@
-/* Global UI behaviour: mobile navigation and small progressive enhancements.
-   Everything here is optional - all pages work with JavaScript disabled. */
+
 (function () {
   'use strict';
 
